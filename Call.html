@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>スタッフ呼び出し</title>
+  <!-- Firebase互換版SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+</head>
+<body style="text-align:center; font-family:sans-serif; margin-top:50px;">
+  <h2>スタッフを呼び出しますか？</h2>
+  <button id="call" style="font-size:20px; padding:15px 30px;">呼び出す</button>
+  <p id="msg" style="margin-top:20px;"></p>
+
+  <script>
+    // Firebase設定
+    const firebaseConfig = {
+      apiKey: "AIzaSyDG-w7dyYh69bwjluxKtSB-sqbQ6TBg9bk",
+      authDomain: "button-labo.firebaseapp.com",
+      databaseURL: "https://button-labo-default-rtdb.firebaseio.com",
+      projectId: "button-labo",
+      storageBucket: "button-labo.firebasestorage.app",
+      messagingSenderId: "275611209854",
+      appId: "1:275611209854:web:b085818e88a130740d082f"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    document.getElementById("call").addEventListener("click", () => {
+      const time = new Date().toLocaleString();
+      db.ref("calls").push({ time: time });
+      document.getElementById("msg").innerText = "スタッフを呼び出しました。";
+    });
+  </script>
+</body>
+</html>
